@@ -4,6 +4,7 @@ out
 build
 dist
 standalone/dist
+captures
 
 .env
 .env*.local

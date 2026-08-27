@@ -8,7 +8,8 @@
     "start": "next start",
     "lint": "next lint",
     "typecheck": "tsc --noEmit",
-    "preview": "node standalone/build.mjs && node standalone/html.mjs"
+    "preview": "node standalone/build.mjs && node standalone/html.mjs",
+    "captures": "node standalone/captures.mjs"
   },
   "dependencies": {
     "@react-three/drei": "^10.7.8",

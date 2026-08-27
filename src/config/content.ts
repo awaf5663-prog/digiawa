@@ -14,8 +14,15 @@
  * ─────────────────────────────────────────────────────────────
  */
 
-/** Espace fine insécable. */
-const NB = " ";
+/**
+ * Espace insécable avant ? ! ; :
+ *
+ * U+00A0 et non U+202F (espace fine insécable) : la fine est typographiquement
+ * plus juste, mais Bricolage Grotesque ne la dessine pas — elle tombe alors à
+ * une largeur nulle et le « ? » se colle au mot. L'insécable classique est
+ * un peu plus large, mais elle est présente dans toutes les fontes.
+ */
+const NB = " ";
 
 /** L'objet 3D auquel chaque service correspond dans la scène WebGL. */
 export type ObjectKey = "web" | "bio" | "card" | "qr" | "cv" | "label";
@@ -273,7 +280,7 @@ export const copy = {
 
   contact: {
     label: "Contact",
-    titleLines: ["Une idée" + NB + "?", "Rendons-la digitale."],
+    titleLines: ["Une idée" + NB + "?", "Rendons-la", "digitale."],
     intro:
       "Dites-moi en une phrase ce dont vous avez besoin. Si je suis la bonne personne pour le construire, vous aurez un plan et un prix en retour rapidement.",
     cta: "Démarrer un projet",
