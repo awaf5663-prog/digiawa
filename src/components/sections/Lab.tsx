@@ -3,7 +3,7 @@
 import { useEffect, useRef, type ReactNode } from "react";
 import { Reveal, RevealLines, SectionLabel } from "@/components/ui/Reveal";
 import { ServiceGlyph } from "@/components/ui/ServiceGlyph";
-import type { ObjectKey } from "@/config/content";
+import { copy, type ObjectKey } from "@/config/content";
 
 /**
  * THE DIGITAL LAB — experimental pieces suspended at different depths.
@@ -22,8 +22,6 @@ import type { ObjectKey } from "@/config/content";
  */
 
 type Piece = {
-  title: string;
-  tag: string;
   /** 0 = far away, ~1 = close to the viewer. */
   depth: number;
   glyph: ObjectKey;
@@ -32,33 +30,30 @@ type Piece = {
   size: number;
 };
 
+/** Layout only — the title and tag of each piece come from `copy.lab.pieces`. */
 const pieces: Piece[] = [
-  { title: "Animated QR", tag: "Experiment", depth: 0.42, glyph: "qr", x: "4%", y: "6%", size: 240 },
-  { title: "Digital card", tag: "Prototype", depth: 0.9, glyph: "card", x: "56%", y: "0%", size: 290 },
-  { title: "Mini interface", tag: "UI study", depth: 0.24, glyph: "web", x: "28%", y: "32%", size: 260 },
-  { title: "CV system", tag: "Layout", depth: 0.68, glyph: "cv", x: "66%", y: "48%", size: 225 },
-  { title: "Label set", tag: "Print", depth: 0.36, glyph: "label", x: "8%", y: "58%", size: 235 },
-  { title: "Bio site", tag: "Concept", depth: 1.05, glyph: "bio", x: "40%", y: "72%", size: 250 },
+  { depth: 0.42, glyph: "qr", x: "4%", y: "6%", size: 240 },
+  { depth: 0.9, glyph: "card", x: "56%", y: "0%", size: 290 },
+  { depth: 0.24, glyph: "web", x: "28%", y: "32%", size: 260 },
+  { depth: 0.68, glyph: "cv", x: "66%", y: "48%", size: 225 },
+  { depth: 0.36, glyph: "label", x: "8%", y: "58%", size: 235 },
+  { depth: 1.05, glyph: "bio", x: "40%", y: "72%", size: 250 },
 ];
 
 export function Lab() {
   return (
     <section id="lab" className="layer relative overflow-hidden py-[16vh]">
       <div className="shell relative z-10">
-        <SectionLabel className="mb-12">The digital lab</SectionLabel>
+        <SectionLabel className="mb-12">{copy.lab.label}</SectionLabel>
 
         <div className="grid gap-8 md:grid-cols-12 md:items-end">
           <RevealLines
             as="h2"
             className="t-h2 md:col-span-7"
-            lines={["Somewhere", "between design", "and technology."]}
+            lines={[...copy.lab.titleLines]}
           />
           <Reveal className="md:col-span-5 md:pb-3" delay={180}>
-            <p className="t-body max-w-[40ch]">
-              A working space for things that don&apos;t have a brief yet — codes that move,
-              interfaces that only exist to test one idea, layouts built to see how far a
-              single typeface can carry a page.
-            </p>
+            <p className="t-body max-w-[40ch]">{copy.lab.intro}</p>
           </Reveal>
         </div>
       </div>
@@ -66,14 +61,14 @@ export function Lab() {
       {/* Scatter field — md and up. */}
       <div className="relative mx-auto mt-[10vh] hidden h-[125vh] w-full max-w-[100rem] overflow-hidden px-[clamp(1.25rem,5vw,5rem)] md:block">
         {pieces.map((p) => (
-          <ScatterPiece key={p.title} piece={p} />
+          <ScatterPiece key={p.glyph} piece={p} />
         ))}
       </div>
 
       {/* Staggered grid — below md. */}
       <div className="shell mt-[8vh] grid grid-cols-2 gap-4 md:hidden">
         {pieces.map((p, i) => (
-          <ParallaxTile key={p.title} depth={p.depth} className={i % 2 === 1 ? "mt-10" : ""}>
+          <ParallaxTile key={p.glyph} depth={p.depth} className={i % 2 === 1 ? "mt-10" : ""}>
             <PieceCard piece={p} compact />
           </ParallaxTile>
         ))}
@@ -189,11 +184,12 @@ function ScatterPiece({ piece }: { piece: Piece }) {
 }
 
 function PieceCard({ piece, compact = false }: { piece: Piece; compact?: boolean }) {
+  const { title, tag } = copy.lab.pieces[piece.glyph];
   return (
     <figure className={`glass group relative rounded-xl ${compact ? "p-4" : "p-5"}`}>
       <div className="mb-4 flex items-center justify-between gap-2">
         <span className="truncate font-mono text-[0.55rem] uppercase tracking-[0.18em] text-lavender">
-          {piece.tag}
+          {tag}
         </span>
         <span className="h-1 w-1 shrink-0 rounded-full bg-electric" />
       </div>
@@ -203,7 +199,7 @@ function PieceCard({ piece, compact = false }: { piece: Piece; compact?: boolean
       </div>
 
       <figcaption className="font-display text-sm font-semibold tracking-tight">
-        {piece.title}
+        {title}
       </figcaption>
     </figure>
   );

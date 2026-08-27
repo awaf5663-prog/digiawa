@@ -1,63 +1,65 @@
 /**
  * ─────────────────────────────────────────────────────────────
- *  BRAND CONFIG — single source of truth.
+ *  CONFIG DE MARQUE — source unique de vérité.
  *
- *  To rename the studio everywhere on the site (nav, hero, SEO,
- *  Open Graph, footer, WhatsApp messages, JSON-LD), change ONE
- *  value: `name` below. Nothing else needs to be touched.
+ *  Pour renommer le studio partout sur le site (navigation, hero,
+ *  SEO, Open Graph, pied de page, messages WhatsApp, JSON-LD),
+ *  une seule valeur à changer : `name`, ci-dessous.
+ *  Rien d'autre n'est à toucher.
  * ─────────────────────────────────────────────────────────────
  */
 
 export const site = {
-  /** ← CHANGE THIS ONE LINE TO REBRAND THE ENTIRE SITE. */
+  /** ← CHANGEZ CETTE LIGNE POUR RENOMMER TOUT LE SITE. */
   name: "[STUDIO NAME]",
 
-  /** Optional short mark for the nav logo glyph. Falls back to first letter of `name`. */
+  /** Sigle optionnel pour le logo. Par défaut, la première lettre de `name`. */
   monogram: "",
 
-  tagline: "Digital Creative Studio",
+  tagline: "Studio de création digitale",
   domain: "https://studio.example.com",
 
-  /** Used for <title> and OG. */
-  seoTitle: "Digital Creative Studio — Websites, Digital Identities & Custom Digital Objects",
+  /** Utilisés pour le <title> et l'Open Graph. */
+  seoTitle:
+    "Studio de création digitale — Sites web, identités digitales et objets digitaux sur mesure",
   seoDescription:
-    "A digital creative studio turning ideas into useful, beautiful digital objects: websites, landing pages, bio sites, digital business cards, custom QR experiences, labels, CVs and digital identities.",
+    "Studio de création digitale qui transforme vos idées en objets digitaux utiles et soignés : sites web, landing pages, bio sites, cartes de visite digitales, QR codes personnalisés, étiquettes, CV et identités visuelles.",
 
   keywords: [
-    "digital creative studio",
-    "website design",
+    "studio de création digitale",
+    "création site web",
     "landing page",
     "bio site",
-    "link in bio",
-    "digital business card",
-    "custom QR code",
-    "digital labels",
-    "CV design",
-    "digital portfolio",
-    "visual identity",
+    "lien en bio",
+    "carte de visite digitale",
+    "QR code personnalisé",
+    "étiquettes personnalisées",
+    "création CV",
+    "portfolio digital",
+    "identité visuelle",
   ],
 
   contact: {
     email: "hello@example.com",
-    /** International format, digits only — used to build the wa.me link. */
+    /** Format international, chiffres uniquement — sert à construire le lien wa.me. */
     whatsapp: "10000000000",
     instagram: "https://instagram.com/",
     instagramHandle: "@studio",
   },
 
-  locale: "en",
+  locale: "fr",
 } as const;
 
-/** Nav links — order matters, drives both desktop nav and the mobile overlay. */
+/** Liens de navigation — l'ordre pilote le menu desktop et le menu mobile. */
 export const navLinks = [
-  { label: "Home", href: "#home" },
+  { label: "Accueil", href: "#home" },
   { label: "Services", href: "#services" },
-  { label: "Work", href: "#work" },
-  { label: "Process", href: "#process" },
-  { label: "About", href: "#about" },
+  { label: "Réalisations", href: "#work" },
+  { label: "Processus", href: "#process" },
+  { label: "À propos", href: "#about" },
   { label: "Contact", href: "#contact" },
 ] as const;
 
-/** Resolved monogram used by the nav logo. */
+/** Sigle utilisé par le logo de navigation. */
 export const monogram =
   site.monogram || site.name.replace(/[^A-Za-z0-9]/g, "").charAt(0).toUpperCase() || "S";

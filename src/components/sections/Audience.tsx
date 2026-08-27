@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { audiences } from "@/config/content";
+import { audiences, copy } from "@/config/content";
 import { RevealLines, SectionLabel } from "@/components/ui/Reveal";
 
 /**
@@ -15,7 +15,7 @@ export function Audience() {
   return (
     <section id="about" className="layer relative py-[14vh]">
       <div className="shell">
-        <SectionLabel className="mb-12">For who?</SectionLabel>
+        <SectionLabel className="mb-12">{copy.audience.label}</SectionLabel>
 
         <ul className="border-t border-line">
           {audiences.map((a, i) => (
@@ -28,7 +28,7 @@ export function Audience() {
           <RevealLines
             as="p"
             className="t-h2 max-w-[16ch] text-right"
-            lines={["You bring the idea.", "I build its", "digital form."]}
+            lines={[...copy.audience.statementLines]}
           />
         </div>
       </div>

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { processSteps } from "@/config/content";
+import { copy, processSteps } from "@/config/content";
 import { RevealLines, SectionLabel } from "@/components/ui/Reveal";
 
 /**
@@ -48,12 +48,12 @@ export function Process() {
   return (
     <section id="process" className="layer relative py-[14vh]" ref={sectionRef}>
       <div className="shell">
-        <SectionLabel className="mb-12">Process</SectionLabel>
+        <SectionLabel className="mb-12">{copy.process.label}</SectionLabel>
 
         <RevealLines
           as="h2"
           className="t-h2 mb-[10vh] max-w-[14ch]"
-          lines={["Four steps.", "No mystery."]}
+          lines={[...copy.process.titleLines]}
         />
 
         <div className="relative">

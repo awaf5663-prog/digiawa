@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { navLinks, site } from "@/config/site";
+import { copy } from "@/config/content";
 import { useUI } from "@/lib/store";
 import { Arrow, MagneticButton } from "@/components/ui/MagneticButton";
 
@@ -55,12 +56,15 @@ export function Navbar() {
             : "border-b border-transparent bg-transparent"
         }`}
       >
-        <nav className="shell flex h-[var(--nav-h)] items-center justify-between" aria-label="Primary">
+        <nav
+          className="shell flex h-[var(--nav-h)] items-center justify-between"
+          aria-label={copy.nav.primary}
+        >
           {/* Logo */}
           <a
             href="#home"
             className="group relative z-10 flex items-center gap-2.5"
-            aria-label={`${site.name} — home`}
+            aria-label={`${site.name} — ${copy.nav.home}`}
           >
             <LogoMark />
             <span className="font-display text-[0.95rem] font-semibold tracking-tight">
@@ -91,7 +95,7 @@ export function Navbar() {
                 onClick={() => openRequest(null)}
                 cursor="open"
               >
-                Start a project <Arrow />
+                {copy.nav.cta} <Arrow />
               </MagneticButton>
             </div>
 
@@ -101,7 +105,7 @@ export function Navbar() {
               onClick={() => setMenuOpen(!menuOpen)}
               aria-expanded={menuOpen}
               aria-controls="mobile-menu"
-              aria-label={menuOpen ? "Close menu" : "Open menu"}
+              aria-label={menuOpen ? copy.nav.close : copy.nav.open}
               className="relative z-10 flex h-11 w-11 items-center justify-center rounded-full border border-line transition-colors duration-300 hover:border-lavender/60 lg:hidden"
             >
               <span className="relative block h-3 w-5">
@@ -221,7 +225,7 @@ function MobileMenu() {
                   openRequest(null);
                 }}
               >
-                Start a project <Arrow />
+                {copy.nav.cta} <Arrow />
               </MagneticButton>
 
               <div className="flex flex-wrap gap-x-6 gap-y-2">

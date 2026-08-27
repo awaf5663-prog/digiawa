@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { services } from "@/config/content";
+import { copy, services } from "@/config/content";
 import { site } from "@/config/site";
 import { submitInquiry, validate, type Inquiry } from "@/lib/inquiry";
 import { useUI } from "@/lib/store";
@@ -42,20 +42,17 @@ export function Contact() {
       <div className="shell relative">
         <div className="mb-[10vh] text-center">
           <Reveal>
-            <span className="t-label">Contact</span>
+            <span className="t-label">{copy.contact.label}</span>
           </Reveal>
 
           <RevealLines
             as="h2"
             className="t-display mx-auto mt-8 max-w-[13ch]"
-            lines={["Have an idea?", "Let's make it digital."]}
+            lines={[...copy.contact.titleLines]}
           />
 
           <Reveal delay={280}>
-            <p className="t-body mx-auto mt-8 max-w-[46ch]">
-              Tell me what you need in a sentence. If I&apos;m the right person to build it,
-              you&apos;ll have a plan and a price back quickly.
-            </p>
+            <p className="t-body mx-auto mt-8 max-w-[46ch]">{copy.contact.intro}</p>
           </Reveal>
 
           <Reveal delay={380}>
@@ -104,7 +101,7 @@ function StartProjectButton() {
       cursor="open"
       className="!px-9 !py-4 !text-[0.72rem]"
     >
-      Start a project <Arrow />
+      {copy.contact.cta} <Arrow />
     </MagneticButton>
   );
 }
@@ -146,12 +143,12 @@ function ContactForm() {
           <SentState onReset={() => setSent(false)} />
         ) : (
           <form onSubmit={onSubmit} noValidate>
-            <h3 className="t-h3 mb-8 text-center">Or send it here</h3>
+            <h3 className="t-h3 mb-8 text-center">{copy.contact.formTitle}</h3>
 
             <div className="grid gap-6 sm:grid-cols-2">
               <Field
                 id="contact-name"
-                label="Name"
+                label={copy.form.name}
                 value={values.name}
                 onChange={set("name")}
                 error={errors.name}
@@ -159,7 +156,7 @@ function ContactForm() {
               />
               <Field
                 id="contact-email"
-                label="Email"
+                label={copy.form.email}
                 type="email"
                 value={values.email}
                 onChange={set("email")}
@@ -169,17 +166,17 @@ function ContactForm() {
               <div className="sm:col-span-2">
                 <Select
                   id="contact-service"
-                  label="What do you need?"
+                  label={copy.form.need}
                   value={values.service}
                   onChange={set("service")}
-                  options={["", ...services.map((s) => s.title), "Something else"]}
-                  placeholder="Select a service"
+                  options={["", ...services.map((s) => s.title), copy.form.somethingElse]}
+                  placeholder={copy.form.selectService}
                 />
               </div>
               <div className="sm:col-span-2">
                 <Textarea
                   id="contact-message"
-                  label="Tell me about your project."
+                  label={copy.form.message}
                   value={values.message}
                   onChange={set("message")}
                   error={errors.message}
@@ -190,10 +187,10 @@ function ContactForm() {
 
             <div className="mt-10 flex flex-col items-center gap-4 sm:flex-row sm:justify-between">
               <p className="font-mono text-[0.6rem] uppercase tracking-[0.14em] text-bone-dim">
-                Opens in WhatsApp — nothing is stored here
+                {copy.contact.privacy}
               </p>
               <MagneticButton variant="solid" type="submit" strength={14}>
-                Send inquiry <Arrow />
+                {copy.contact.submit} <Arrow />
               </MagneticButton>
             </div>
           </form>
@@ -211,9 +208,9 @@ function SentState({ onReset }: { onReset: () => void }) {
           <path d="M1 8.4 6.6 14 19 1.5" stroke="#b9a7ff" strokeWidth="1.6" />
         </svg>
       </span>
-      <h3 className="t-h3 mb-3">Your message is ready.</h3>
+      <h3 className="t-h3 mb-3">{copy.contact.sentTitle}</h3>
       <p className="t-body mx-auto max-w-[40ch]">
-        WhatsApp should have opened with everything filled in. If it didn&apos;t, write to{" "}
+        {copy.contact.sentBody}{" "}
         <a className="text-lavender underline underline-offset-4" href={`mailto:${site.contact.email}`}>
           {site.contact.email}
         </a>
@@ -224,7 +221,7 @@ function SentState({ onReset }: { onReset: () => void }) {
         onClick={onReset}
         className="mt-8 font-mono text-[0.62rem] uppercase tracking-[0.16em] text-bone-dim underline underline-offset-4 transition-colors hover:text-bone"
       >
-        Send another
+        {copy.contact.sendAnother}
       </button>
     </div>
   );

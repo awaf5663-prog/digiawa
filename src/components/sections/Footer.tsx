@@ -1,7 +1,7 @@
 "use client";
 
 import { navLinks, site } from "@/config/site";
-import { services } from "@/config/content";
+import { copy, services } from "@/config/content";
 import { useUI } from "@/lib/store";
 
 export function Footer() {
@@ -25,22 +25,22 @@ export function Footer() {
         <div className="grid gap-12 border-t border-line pt-12 md:grid-cols-12">
           <div className="md:col-span-5">
             <p className="font-display text-[clamp(1.2rem,2.4vw,1.75rem)] font-semibold leading-snug tracking-tight">
-              Your idea deserves a digital form.
+              {copy.footer.statement}
             </p>
             <button
               type="button"
               onClick={() => openRequest(null)}
               className="group mt-6 inline-flex items-center gap-2 font-mono text-[0.65rem] uppercase tracking-[0.16em] text-lavender"
             >
-              Start a project
+              {copy.footer.cta}
               <span className="transition-transform duration-500 ease-out group-hover:translate-x-1">
                 →
               </span>
             </button>
           </div>
 
-          <nav className="md:col-span-3" aria-label="Footer">
-            <h2 className="t-label mb-5">Navigate</h2>
+          <nav className="md:col-span-3" aria-label={copy.footer.navigate}>
+            <h2 className="t-label mb-5">{copy.footer.navigate}</h2>
             <ul className="grid gap-2.5">
               {navLinks.map((l) => (
                 <li key={l.href}>
@@ -56,7 +56,7 @@ export function Footer() {
           </nav>
 
           <div className="md:col-span-2">
-            <h2 className="t-label mb-5">Services</h2>
+            <h2 className="t-label mb-5">{copy.footer.services}</h2>
             <ul className="grid gap-2.5">
               {services.map((s) => (
                 <li key={s.key}>
@@ -73,7 +73,7 @@ export function Footer() {
           </div>
 
           <div className="md:col-span-2">
-            <h2 className="t-label mb-5">Contact</h2>
+            <h2 className="t-label mb-5">{copy.footer.contact}</h2>
             <ul className="grid gap-2.5">
               <li>
                 <a
@@ -112,7 +112,7 @@ export function Footer() {
             © {year} {site.name} — {site.tagline}
           </p>
           <p className="font-mono text-[0.6rem] uppercase tracking-[0.14em] text-bone-dim">
-            Designed &amp; built in-house
+            {copy.footer.credit}
           </p>
         </div>
       </div>

@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef } from "react";
-import { projects, type Project } from "@/config/content";
+import { copy, projects, type Project } from "@/config/content";
 import { useUI } from "@/lib/store";
 import { Reveal, RevealLines, SectionLabel } from "@/components/ui/Reveal";
 import { ServiceGlyph } from "@/components/ui/ServiceGlyph";
@@ -20,20 +20,16 @@ export function Portfolio() {
   return (
     <section id="work" className="layer relative py-[14vh]">
       <div className="shell">
-        <SectionLabel className="mb-12">Selected experiments</SectionLabel>
+        <SectionLabel className="mb-12">{copy.work.label}</SectionLabel>
 
         <div className="mb-16 grid gap-8 md:grid-cols-12 md:items-end">
           <RevealLines
             as="h2"
             className="t-h2 md:col-span-7"
-            lines={["Concepts built", "to be looked at", "properly."]}
+            lines={[...copy.work.titleLines]}
           />
           <Reveal className="md:col-span-5 md:pb-3" delay={180}>
-            <p className="t-body max-w-[42ch]">
-              These are self-initiated concepts, not client projects — each one made to
-              work through a specific problem: how a menu behaves on a phone at a table,
-              how a CV survives a six-second scan.
-            </p>
+            <p className="t-body max-w-[42ch]">{copy.work.intro}</p>
           </Reveal>
         </div>
 
@@ -107,7 +103,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
               onClick={() => openRequest(project.category)}
               className="inline-flex items-center gap-2 rounded-full bg-bone px-5 py-2.5 font-mono text-[0.62rem] uppercase tracking-[0.16em] text-void transition-colors duration-300 hover:bg-lavender"
             >
-              View project
+              {copy.work.view}
               <svg width="12" height="9" viewBox="0 0 14 10" fill="none" aria-hidden>
                 <path d="M0 5h12M8.5 1.2 12.6 5l-4.1 3.8" stroke="currentColor" strokeWidth="1.2" />
               </svg>
@@ -116,7 +112,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
 
           {/* Concept badge — always visible, never a surprise. */}
           <span className="absolute right-4 top-4 rounded-full border border-bone/20 bg-void/60 px-3 py-1 font-mono text-[0.55rem] uppercase tracking-[0.16em] text-bone/70 backdrop-blur-md">
-            Concept
+            {copy.work.badge}
           </span>
         </div>
 

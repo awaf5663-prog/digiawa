@@ -1,4 +1,5 @@
 import { site } from "@/config/site";
+import { copy } from "@/config/content";
 
 export type Inquiry = {
   name: string;
@@ -18,15 +19,15 @@ export type Inquiry = {
  */
 export function formatInquiry(i: Inquiry): string {
   const lines = [
-    `New project inquiry — ${site.name}`,
+    `Nouvelle demande de projet — ${site.name}`,
     "",
-    `Name: ${i.name}`,
-    `Email: ${i.email}`,
-    `Service: ${i.service || "Not specified"}`,
+    `Nom : ${i.name}`,
+    `E-mail : ${i.email}`,
+    `Service : ${i.service || copy.form.notSpecified}`,
   ];
 
-  if (i.budget) lines.push(`Budget: ${i.budget}`);
-  if (i.deadline) lines.push(`Deadline: ${i.deadline}`);
+  if (i.budget) lines.push(`Budget : ${i.budget}`);
+  if (i.deadline) lines.push(`Délai : ${i.deadline}`);
   if (i.message) lines.push("", i.message);
 
   return lines.join("\n");
@@ -39,7 +40,7 @@ export function whatsappLink(i: Inquiry): string {
 
 /** mailto fallback, for anyone who doesn't use WhatsApp. */
 export function mailtoLink(i: Inquiry): string {
-  const subject = `Project inquiry — ${i.service || "General"}`;
+  const subject = `Demande de projet — ${i.service || "Général"}`;
   return `mailto:${site.contact.email}?subject=${encodeURIComponent(
     subject
   )}&body=${encodeURIComponent(formatInquiry(i))}`;
@@ -85,12 +86,13 @@ export async function submitInquiry(inquiry: Inquiry, channel: Channel = "whatsa
 export function validate(i: Partial<Inquiry>): Record<string, string> {
   const errors: Record<string, string> = {};
 
-  if (!i.name?.trim()) errors.name = "Please add your name.";
+  if (!i.name?.trim()) errors.name = copy.errors.name;
   // Intentionally permissive: the only thing worth rejecting here is an
   // address that clearly cannot be one. Strict regexes reject valid addresses.
-  if (!i.email?.trim()) errors.email = "Please add an email.";
-  else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(i.email.trim())) errors.email = "That email looks incomplete.";
-  if (!i.message?.trim()) errors.message = "Tell me a little about the project.";
+  if (!i.email?.trim()) errors.email = copy.errors.email;
+  else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(i.email.trim()))
+    errors.email = copy.errors.emailInvalid;
+  if (!i.message?.trim()) errors.message = copy.errors.message;
 
   return errors;
 }

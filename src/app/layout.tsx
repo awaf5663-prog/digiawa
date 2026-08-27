@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Bricolage_Grotesque, Inter, JetBrains_Mono } from "next/font/google";
 import { site } from "@/config/site";
+import { copy } from "@/config/content";
 import "./globals.css";
 
 /**
@@ -58,7 +59,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/" },
   openGraph: {
     type: "website",
-    locale: "en_US",
+    locale: "fr_FR",
     url: site.domain,
     siteName: site.name,
     title: `${site.name} — ${site.tagline}`,
@@ -138,7 +139,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang={site.locale} className={`${display.variable} ${sans.variable} ${mono.variable}`}>
       <body className="grain">
         <a href="#home" className="skip-link">
-          Skip to content
+          {copy.nav.skip}
         </a>
         {children}
         <StructuredData />

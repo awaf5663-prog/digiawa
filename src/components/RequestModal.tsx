@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { budgets, deadlines, services } from "@/config/content";
+import { budgets, copy, deadlines, services } from "@/config/content";
 import { site } from "@/config/site";
 import { submitInquiry, validate, type Channel, type Inquiry } from "@/lib/inquiry";
 import { useUI } from "@/lib/store";
@@ -107,7 +107,7 @@ export function RequestModal() {
 
   const next = () => {
     if (!values.message.trim()) {
-      setErrors({ message: "Tell me a little about the project." });
+      setErrors({ message: copy.errors.message });
       document.getElementById("req-message")?.focus();
       return;
     }
@@ -142,7 +142,7 @@ export function RequestModal() {
           {/* Scrim */}
           <motion.button
             type="button"
-            aria-label="Close"
+            aria-label={copy.request.close}
             onClick={close}
             className="absolute inset-0 bg-void/85 backdrop-blur-md"
             initial={{ opacity: 0 }}
@@ -177,17 +177,21 @@ export function RequestModal() {
               <div className="mb-8 flex items-start justify-between gap-6">
                 <div>
                   <span className="font-mono text-[0.6rem] uppercase tracking-[0.2em] text-lavender">
-                    {sent ? "Sent" : `Step ${step + 1} of 2`}
+                    {sent ? copy.request.sent : copy.request.step(step + 1)}
                   </span>
                   <h2 id="request-title" className="t-h3 mt-3">
-                    {sent ? "Your brief is ready." : step === 0 ? "What do you need?" : "How do I reach you?"}
+                    {sent
+                      ? copy.request.titleSent
+                      : step === 0
+                        ? copy.request.titleBrief
+                        : copy.request.titleContact}
                   </h2>
                 </div>
 
                 <button
                   type="button"
                   onClick={close}
-                  aria-label="Close dialog"
+                  aria-label={copy.request.closeDialog}
                   className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-line transition-colors duration-300 hover:border-lavender/60"
                 >
                   <svg width="11" height="11" viewBox="0 0 12 12" fill="none" aria-hidden>
@@ -214,16 +218,16 @@ export function RequestModal() {
                     <div className="grid gap-8">
                       <Select
                         id="req-service"
-                        label="Service"
+                        label={copy.form.service}
                         value={values.service}
                         onChange={set("service")}
-                        options={["", ...services.map((s) => s.title), "Something else"]}
-                        placeholder="Select a service"
+                        options={["", ...services.map((s) => s.title), copy.form.somethingElse]}
+                        placeholder={copy.form.selectService}
                       />
 
                       <ChipGroup
                         name="budget"
-                        label="Budget"
+                        label={copy.form.budget}
                         value={values.budget ?? ""}
                         onChange={set("budget")}
                         options={budgets}
@@ -231,7 +235,7 @@ export function RequestModal() {
 
                       <ChipGroup
                         name="deadline"
-                        label="Deadline"
+                        label={copy.form.deadline}
                         value={values.deadline ?? ""}
                         onChange={set("deadline")}
                         options={deadlines}
@@ -239,7 +243,7 @@ export function RequestModal() {
 
                       <Textarea
                         id="req-message"
-                        label="Tell me about your project."
+                        label={copy.form.message}
                         value={values.message}
                         onChange={set("message")}
                         error={errors.message}
@@ -248,7 +252,7 @@ export function RequestModal() {
 
                       <div className="flex justify-end">
                         <MagneticButton variant="solid" strength={12} onClick={next}>
-                          Continue <Arrow />
+                          {copy.request.continue} <Arrow />
                         </MagneticButton>
                       </div>
                     </div>
@@ -257,7 +261,7 @@ export function RequestModal() {
                       <div className="grid gap-8 sm:grid-cols-2">
                         <Field
                           id="req-name"
-                          label="Name"
+                          label={copy.form.name}
                           value={values.name}
                           onChange={set("name")}
                           error={errors.name}
@@ -265,7 +269,7 @@ export function RequestModal() {
                         />
                         <Field
                           id="req-email"
-                          label="Email"
+                          label={copy.form.email}
                           type="email"
                           value={values.email}
                           onChange={set("email")}
@@ -276,18 +280,18 @@ export function RequestModal() {
 
                       <ChipGroup
                         name="channel"
-                        label="Send via"
-                        value={channel === "whatsapp" ? "WhatsApp" : "Email"}
+                        label={copy.request.channel}
+                        value={channel === "whatsapp" ? "WhatsApp" : "E-mail"}
                         onChange={(v) => setChannel(v === "WhatsApp" ? "whatsapp" : "email")}
-                        options={["WhatsApp", "Email"]}
+                        options={["WhatsApp", "E-mail"]}
                       />
 
                       {/* Recap, so nothing is submitted unseen. */}
                       <dl className="grid gap-2 rounded-xl border border-line p-5">
                         {[
-                          ["Service", values.service || "Not specified"],
-                          ["Budget", values.budget || "—"],
-                          ["Deadline", values.deadline || "—"],
+                          [copy.form.service, values.service || copy.form.notSpecified],
+                          [copy.form.budget, values.budget || copy.form.none],
+                          [copy.form.deadline, values.deadline || copy.form.none],
                         ].map(([k, v]) => (
                           <div key={k} className="flex justify-between gap-4">
                             <dt className="font-mono text-[0.6rem] uppercase tracking-[0.16em] text-bone-dim">
@@ -304,10 +308,10 @@ export function RequestModal() {
                           onClick={() => setStep(0)}
                           className="font-mono text-[0.62rem] uppercase tracking-[0.16em] text-bone-dim transition-colors hover:text-bone"
                         >
-                          ← Back
+                          ← {copy.request.back}
                         </button>
                         <MagneticButton variant="solid" type="submit" strength={12}>
-                          Send inquiry <Arrow />
+                          {copy.request.submit} <Arrow />
                         </MagneticButton>
                       </div>
                     </div>
@@ -332,10 +336,8 @@ function Success({ channel, onClose }: { channel: Channel; onClose: () => void }
       </span>
 
       <p className="t-body mx-auto mb-8 max-w-[42ch]">
-        {channel === "whatsapp"
-          ? "WhatsApp should have opened with your brief filled in — just press send."
-          : "Your mail client should have opened with the brief ready to send."}{" "}
-        If nothing happened, write to{" "}
+        {channel === "whatsapp" ? copy.request.sentWhatsapp : copy.request.sentEmail}{" "}
+        {copy.request.sentFallback}{" "}
         <a className="text-lavender underline underline-offset-4" href={`mailto:${site.contact.email}`}>
           {site.contact.email}
         </a>
@@ -343,7 +345,7 @@ function Success({ channel, onClose }: { channel: Channel; onClose: () => void }
       </p>
 
       <MagneticButton variant="outline" strength={10} onClick={onClose}>
-        Close
+        {copy.request.close}
       </MagneticButton>
     </div>
   );

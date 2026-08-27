@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { services } from "@/config/content";
+import { copy, services } from "@/config/content";
 import { frameState, clamp } from "@/lib/frameState";
 import { useUI } from "@/lib/store";
 import { Arrow, MagneticButton } from "@/components/ui/MagneticButton";
@@ -78,7 +78,7 @@ export function ServiceShowcase() {
   const current = services[active];
 
   return (
-    <section id="services" aria-label="Services">
+    <section id="services" aria-label={copy.services.label}>
       <div ref={trackRef} style={{ height: `${services.length * 100}vh` }}>
         {/* `sticky` here, never the `.layer` helper: `.layer` sets
             position:relative and is declared after Tailwind's utilities, so it
@@ -97,14 +97,14 @@ export function ServiceShowcase() {
           />
 
           <div className="shell relative w-full">
-            <SectionLabel className="mb-8 md:mb-10">Services</SectionLabel>
+            <SectionLabel className="mb-8 md:mb-10">{copy.services.label}</SectionLabel>
 
             <div className="grid items-center gap-10 lg:grid-cols-12">
               {/* Copy column — sits left so the 3D object has the right half. */}
               <div className="lg:col-span-6 xl:col-span-5">
                 <div className="mb-4 flex items-center gap-4">
                   <span className="font-mono text-[0.65rem] tracking-[0.2em] text-lavender">
-                    SERVICE {current.index}
+                    {copy.services.serviceWord} {current.index}
                   </span>
                   <span className="h-px w-10 bg-line" />
                   <span className="font-mono text-[0.65rem] tracking-[0.2em] text-bone-dim">
@@ -144,7 +144,7 @@ export function ServiceShowcase() {
                   onClick={() => openRequest(current.title)}
                   cursor="open"
                 >
-                  Request this service <Arrow />
+                  {copy.services.cta} <Arrow />
                 </MagneticButton>
               </div>
 

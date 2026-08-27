@@ -1,5 +1,6 @@
 import { ImageResponse } from "next/og";
 import { site } from "@/config/site";
+import { copy } from "@/config/content";
 
 export const alt = `${site.name} — ${site.tagline}`;
 export const size = { width: 1200, height: 630 };
@@ -77,7 +78,7 @@ export default async function Image() {
               display: "flex",
             }}
           >
-            Your idea deserves a digital form.
+            {copy.hero.titleLines.join(" ")}
           </div>
 
           <div
@@ -90,8 +91,7 @@ export default async function Image() {
               display: "flex",
             }}
           >
-            Websites, bio sites, digital cards, QR experiences, CVs and labels — designed
-            around you.
+            {copy.hero.subtitle}
           </div>
         </div>
 
@@ -108,7 +108,7 @@ export default async function Image() {
             {site.name}
           </div>
           <div style={{ color: "#b9a7ff", fontSize: 20, letterSpacing: 3, display: "flex" }}>
-            START A PROJECT →
+            {copy.hero.primaryCta.toUpperCase()} →
           </div>
         </div>
       </div>

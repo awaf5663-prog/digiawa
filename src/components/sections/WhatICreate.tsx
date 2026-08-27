@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef } from "react";
-import { services } from "@/config/content";
+import { copy, services } from "@/config/content";
 import { useUI } from "@/lib/store";
 import { frameState } from "@/lib/frameState";
 import { Reveal, RevealLines, SectionLabel } from "@/components/ui/Reveal";
@@ -21,20 +21,16 @@ export function WhatICreate() {
   return (
     <section id="create" className="layer relative py-[14vh]">
       <div className="shell">
-        <SectionLabel className="mb-12">What I create</SectionLabel>
+        <SectionLabel className="mb-12">{copy.create.label}</SectionLabel>
 
         <div className="mb-16 grid gap-8 md:grid-cols-12 md:items-end">
           <RevealLines
             as="h2"
             className="t-h2 md:col-span-7"
-            lines={["Not templates.", "Digital pieces", "made for you."]}
+            lines={[...copy.create.titleLines]}
           />
           <Reveal className="md:col-span-5 md:pb-3" delay={200}>
-            <p className="t-body max-w-[42ch]">
-              Every piece is built from scratch around one person or one business — their
-              content, their audience, the exact thing they need it to do. Nothing here is
-              a theme with the colours changed.
-            </p>
+            <p className="t-body max-w-[42ch]">{copy.create.intro}</p>
           </Reveal>
         </div>
 
@@ -174,7 +170,7 @@ function TiltCard({
           className="group/btn mt-auto inline-flex w-fit items-center gap-2 font-mono text-[0.65rem] uppercase tracking-[0.16em] text-bone transition-colors duration-300 hover:text-lavender"
           style={{ transform: "translateZ(28px)" }}
         >
-          Explore
+          {copy.create.explore}
           <span className="transition-transform duration-500 ease-out group-hover/btn:translate-x-1">
             <Arrow />
           </span>

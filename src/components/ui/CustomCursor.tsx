@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { useUI } from "@/lib/store";
+import { copy } from "@/config/content";
 
 /**
  * Minimal two-part cursor: a precise dot that tracks exactly, and a ring that
@@ -114,7 +115,7 @@ export function CustomCursor() {
           className="font-mono text-[0.55rem] uppercase tracking-[0.18em] text-bone transition-opacity duration-200"
           style={{ opacity: hasLabel ? 1 : 0 }}
         >
-          {hasLabel ? mode : ""}
+          {hasLabel ? copy.cursor[mode] : ""}
         </span>
       </div>
     </div>
