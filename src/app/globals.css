@@ -1,0 +1,262 @@
+@import "tailwindcss";
+
+/* ───────────────────────────────────────────────
+   DESIGN TOKENS
+   Change the palette here and it propagates everywhere.
+   ─────────────────────────────────────────────── */
+@theme {
+  --color-void: #050507;
+  --color-ink: #0a0a10;
+  --color-surface: #10101a;
+  --color-bone: #edeae4;
+  --color-bone-dim: #9a978f;
+  --color-electric: #3b5bff;
+  --color-lavender: #b9a7ff;
+  --color-line: rgba(237, 234, 228, 0.1);
+
+  --font-display: var(--font-display), "Helvetica Neue", Arial, sans-serif;
+  --font-sans: var(--font-sans), system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-mono), ui-monospace, "SF Mono", Menlo, monospace;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out-quint: cubic-bezier(0.83, 0, 0.17, 1);
+}
+
+/* ───────────────────────────────────────────────
+   BASE
+   ─────────────────────────────────────────────── */
+:root {
+  color-scheme: dark;
+  --nav-h: 4.5rem;
+}
+
+* {
+  min-width: 0;
+}
+
+html {
+  /* Lenis drives scrolling; native smooth-scroll would fight it. */
+  scroll-behavior: auto;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background-color: var(--color-void);
+  color: var(--color-bone);
+  font-family: var(--font-sans);
+  font-synthesis-weight: none;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  /* `clip`, never `hidden`.
+     `overflow-x: hidden` silently turns this element into a scroll container,
+     and a scroll container between the viewport and a `position: sticky`
+     element stops it sticking — which quietly breaks the pinned service
+     showcase and every other sticky on the page. `clip` cuts off stray
+     horizontal overflow without creating a scroll container. */
+  overflow-x: clip;
+}
+
+::selection {
+  background: var(--color-electric);
+  color: var(--color-bone);
+}
+
+/* Keyboard focus stays visible — the custom cursor must never cost accessibility. */
+:focus-visible {
+  outline: 2px solid var(--color-lavender);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* Skip link for keyboard + screen-reader users. */
+.skip-link {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 200;
+  padding: 0.6rem 1rem;
+  background: var(--color-bone);
+  color: var(--color-void);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  transform: translateY(-150%);
+  transition: transform 0.3s var(--ease-out-expo);
+}
+.skip-link:focus-visible {
+  transform: translateY(0);
+}
+
+/* Hide native scrollbar chrome without breaking scroll. */
+::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+}
+html {
+  scrollbar-width: none;
+}
+
+/* ───────────────────────────────────────────────
+   TYPOGRAPHY SCALE
+   Fluid, editorial. Display sizes intentionally huge.
+   ─────────────────────────────────────────────── */
+.t-display {
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 0.88;
+  letter-spacing: -0.035em;
+  font-size: clamp(2.75rem, 9vw, 8.5rem);
+  text-wrap: balance;
+}
+
+.t-h2 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 0.92;
+  letter-spacing: -0.03em;
+  font-size: clamp(2.25rem, 6.2vw, 5.5rem);
+  text-wrap: balance;
+}
+
+.t-h3 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  font-size: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+.t-label {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--color-bone-dim);
+}
+
+.t-body {
+  font-size: clamp(0.95rem, 1.15vw, 1.125rem);
+  line-height: 1.65;
+  color: var(--color-bone-dim);
+}
+
+/* Thin hairline rules used across the editorial layout. */
+.rule {
+  height: 1px;
+  width: 100%;
+  background: var(--color-line);
+}
+
+/* ───────────────────────────────────────────────
+   LAYOUT
+   ─────────────────────────────────────────────── */
+.shell {
+  width: 100%;
+  max-width: 90rem;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 5vw, 5rem);
+}
+
+/* Sections sit above the fixed WebGL canvas.
+   NOTE: this sets `position`, and it is declared after Tailwind's utilities,
+   so it overrides `sticky`/`absolute` on the same element. Never combine it
+   with a positioning utility — set z-index directly in that case. */
+.layer {
+  position: relative;
+  z-index: 1;
+}
+
+/* ───────────────────────────────────────────────
+   GLASS / DEPTH
+   Used sparingly — never as a default card style.
+   ─────────────────────────────────────────────── */
+.glass {
+  background: rgba(16, 16, 26, 0.5);
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  border: 1px solid var(--color-line);
+}
+
+/* ───────────────────────────────────────────────
+   CUSTOM CURSOR
+   Only enabled on true pointer devices.
+   ─────────────────────────────────────────────── */
+@media (hover: hover) and (pointer: fine) {
+  .cursor-host,
+  .cursor-host a,
+  .cursor-host button {
+    cursor: none;
+  }
+}
+
+/* ───────────────────────────────────────────────
+   NOISE — a single generated grain layer, no image asset.
+   ─────────────────────────────────────────────── */
+.grain::after {
+  content: "";
+  position: fixed;
+  inset: -50%;
+  z-index: 3;
+  pointer-events: none;
+  opacity: 0.028;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ───────────────────────────────────────────────
+   KEYFRAMES
+   ─────────────────────────────────────────────── */
+
+/* Hero scroll cue — a light travelling down its track. */
+@keyframes scrollCue {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(300%);
+  }
+}
+
+/* Copy entering as a service changes in the showcase. */
+@keyframes riseIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* QR glyph scan line. */
+@keyframes qrScan {
+  0%,
+  100% {
+    transform: translateY(-32px);
+    opacity: 0;
+  }
+  50% {
+    transform: translateY(32px);
+    opacity: 1;
+  }
+}
+
+/* ───────────────────────────────────────────────
+   REDUCED MOTION
+   Everything still readable, nothing moves.
+   ─────────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+  .grain::after {
+    display: none;
+  }
+}
